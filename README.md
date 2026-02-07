@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TikTok Clone
+
+A full-featured TikTok clone built with Next.js, Supabase, and TailwindCSS.
+
+## Features
+
+- **User Authentication** - Register/login with email & password
+- **Video Feed** - Vertical scrolling video feed (For You & Following)
+- **Video Upload** - Drag & drop or select video files (up to 500MB)
+- **Like, Comment, Bookmark, Share** - Full interaction features on videos
+- **Comments Panel** - Slide-up comments with likes and replies
+- **Follow System** - Follow/unfollow creators
+- **User Profiles** - View videos, liked videos, and bookmarks
+- **Explore/Search** - Search for users and videos, trending section
+- **Dark Theme** - TikTok-style dark UI
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **TailwindCSS v4**
+- **Supabase** (Auth, Database, Storage)
+- **Zustand** (State management)
+- **Lucide React** (Icons)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to **SQL Editor** and run the schema file at `src/lib/supabase/schema.sql`
+3. Go to **Storage** and verify the `videos` and `avatars` buckets were created
+4. Copy your project URL and anon key from **Settings > API**
+
+### 3. Configure environment variables
+
+Edit `.env.local` in the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout with sidebar
+│   ├── page.tsx            # Home feed (For You)
+│   ├── login/              # Login page
+│   ├── register/           # Registration page
+│   ├── upload/             # Video upload page
+│   ├── explore/            # Search & trending
+│   ├── following/          # Following feed
+│   ├── profile/[username]/ # User profile
+│   ├── video/[id]/         # Single video view
+│   ├── friends/            # Friends page
+│   ├── live/               # Live streams (placeholder)
+│   ├── messages/           # Messages (placeholder)
+│   └── activity/           # Notifications (placeholder)
+├── components/
+│   ├── AuthProvider.tsx     # Auth state management
+│   ├── Sidebar.tsx          # Left navigation sidebar
+│   ├── VideoFeed.tsx        # Scrollable video feed
+│   ├── VideoCard.tsx        # Individual video with interactions
+│   └── CommentsPanel.tsx    # Slide-up comments panel
+└── lib/
+    ├── store.ts             # Zustand stores
+    ├── types.ts             # TypeScript types
+    ├── utils.ts             # Utility functions
+    └── supabase/
+        ├── client.ts        # Browser Supabase client
+        ├── server.ts        # Server Supabase client
+        ├── middleware.ts     # Auth session middleware
+        └── schema.sql       # Database schema
+```
 
-## Learn More
+## Database Schema
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app uses the following tables:
+- **profiles** - User profiles (auto-created on signup)
+- **videos** - Uploaded videos with metadata
+- **likes** - Video likes
+- **comments** - Video comments
+- **comment_likes** - Comment likes
+- **bookmarks** - Saved/bookmarked videos
+- **follows** - User follow relationships
